@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.unpackage/
+*.log
+tools/mysql-8.4.6-winx64.zip
+tools/mysql-8.4.6-winx64/
+.slidep/
+.env
+.env.local
+.workbuddy/
+答辩PPT/.cache/
+答辩PPT/.slidep/
+答辩PPT/DESIGN.md
