@@ -1,0 +1,32 @@
+/*
+ @FILE-DOC PC 管理端全局样式
+定义：页面基础字体与背景色、.page 容器、.card 卡片、.stat-grid 统计网格、.stat-card 统计卡、.muted 次要文字，以及窄屏下的响应式媒体查询。
+配色遵循 .lingma/rules：主色 #16a34a（助农绿），中性背景 #f5f7f6。
+*/
+:root {
+  --hf-green: #16a34a;
+  --hf-orange: #f59e0b;
+  --hf-bg: #f5f7f6;
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  color: #1f2937;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--hf-bg); }
+.page { padding: 20px; }
+.card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+.pagination { display: flex; justify-content: flex-end; margin-top: 16px; }
+.ai-badge { display: inline-block; background: #ecfdf5; color: #15803d; border: 1px solid #86efac;
+  border-radius: 4px; font-size: 11px; padding: 1px 5px; margin-left: 6px; }
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #dcfce7 0%, #fef3c7 100%); }
+.login-card { width: 400px; padding: 36px; background: #fff; border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(22,163,74,.18); }
+.login-card h1 { margin: 0 0 6px; font-size: 24px; color: var(--hf-green); text-align: center; }
+.login-card p { text-align: center; color: #6b7280; margin-bottom: 24px; font-size: 13px; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat-card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+.stat-card .label { color: #6b7280; font-size: 13px; }
+.stat-card .value { font-size: 28px; font-weight: 700; color: var(--hf-green); margin-top: 8px; }
+.product-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; background: #f3f4f6; }
+@media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
