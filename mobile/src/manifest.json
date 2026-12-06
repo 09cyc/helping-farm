@@ -1,0 +1,19 @@
+{
+  "name": "助农优选",
+  "appid": "",
+  "description": "乡村振兴助农商城 uni-app 移动端课程作业",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "h5": {
+    "devServer": { "port": 5174 },
+    "title": "助农优选",
+    "router": { "mode": "hash" }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false, "es6": true, "postcss": true },
+    "usingComponents": true
+  },
+  "vueVersion": "3"
+}

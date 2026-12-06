@@ -1,0 +1,33 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "助农优选", "enablePullDownRefresh": true } },
+    { "path": "pages/category/category", "style": { "navigationBarTitleText": "商品分类" } },
+    { "path": "pages/cart/cart", "style": { "navigationBarTitleText": "购物车" } },
+    { "path": "pages/user/user", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/product/detail", "style": { "navigationBarTitleText": "商品详情" } },
+    { "path": "pages/order/confirm", "style": { "navigationBarTitleText": "确认订单" } },
+    { "path": "pages/order/list", "style": { "navigationBarTitleText": "我的订单" } },
+    { "path": "pages/order/detail", "style": { "navigationBarTitleText": "订单详情" } },
+    { "path": "pages/auth/login", "style": { "navigationBarTitleText": "登录 / 注册" } },
+    { "path": "pages/materials/list", "style": { "navigationBarTitleText": "AIGC 素材展廊" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f7f6",
+    "app-plus": { "background": "#f5f7f6" },
+    "h5": { "navShow": true }
+  },
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#16a34a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/category/category", "text": "分类" },
+      { "pagePath": "pages/cart/cart", "text": "购物车" },
+      { "pagePath": "pages/user/user", "text": "我的" }
+    ]
+  }
+}
