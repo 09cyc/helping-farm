@@ -1,0 +1,103 @@
+### 登录-管理员
+REQ : POST http://127.0.0.1:3000/api/auth/login
+BODY: {"username": "admin", "password": "admin123"}
+HTTP: 200
+RESP: {"code": 0, "message": "登录成功", "data": {"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc5NzE0NzI2OCwiZXhwIjoxNzk3NzUyMDY4fQ.n5PWuY1_SDzAMIx0ctzNYGvLp1DsWXz3ROR9MZ3lf0k", "user": {"id": 1, "username": "admin", "nickname": "助农管理员", "phone": "138****0000", "role": "admin", "avatar": null, "createdAt": "2026-12-02T06:44:07.000Z"}}}
+
+### 登录-普通用户
+REQ : POST http://127.0.0.1:3000/api/auth/login
+BODY: {"username": "demo", "password": "demo123"}
+HTTP: 200
+RESP: {"code": 0, "message": "登录成功", "data": {"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJkZW1vIiwiaWF0IjoxNzk3MTQ3MjY4LCJleHAiOjE3OTc3NTIwNjh9.OmE4rwJoAlNWdTX-eaMQEQMm4-xfXMOQSZJVQOuK6UI", "user": {"id": 2, "username": "demo", "nickname": "体验用户", "phone": "138****0000", "role": "user", "avatar": null, "createdAt": "2026-12-02T06:44:07.000Z"}}}
+
+### 商品列表
+REQ : GET http://127.0.0.1:3000/api/products?page=1&pageSize=2
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 6, "category_id": 2, "name": "古法压榨菜籽油", "subtitle": "非转基因 · 2.5L", "price": "75.00", "original_price": "95.00", "stock": 35, "sales": 0, "cover_image": "/static/products/oil.webp", "images": "[\"/static/products/oil.webp\"]", "description": "古法压榨菜籽油——来自乡村振兴帮扶产地的优质农产，非转基因 · 2.5L。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-02T06:44:07.000Z", "category_name": "粮油米面"}, {"id": 5, "category_id": 1, "name": "阳光玫瑰葡萄", "subtitle": "脆甜多汁 · 2斤装", "price": "49.90", "original_price": "69.90", "stock": 8, "sales": 0, "cover_image": "/static/products/grape.webp", "images": "[\"/static/products/grape.webp\"]", "description": "阳光玫瑰葡萄——来自乡村振兴帮扶产地的优质农产，脆甜多汁 · 2斤装。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-02T06:44:07.000Z", "category_name": "新鲜果蔬"}], "total": 6, "page": 1, "pageSize": 2}}
+
+### 商品详情
+REQ : GET http://127.0.0.1:3000/api/products/1
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"product": {"id": 1, "category_id": 1, "name": "阳山蜜桃", "subtitle": "果园现摘 · 甜度 14°+", "price": "39.90", "original_price": "59.90", "stock": 113, "sales": 7, "cover_image": "/static/products/peach.webp", "images": ["/static/products/peach.webp"], "description": "阳山蜜桃——来自乡村振兴帮扶产地的优质农产，果园现摘 · 甜度 14°+。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-13T05:31:07.000Z", "category_name": "新鲜果蔬"}}}
+
+### 分类列表
+REQ : GET http://127.0.0.1:3000/api/categories
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 1, "name": "新鲜果蔬", "description": "当季采摘，产地直发", "image": "/static/categories/fruit.webp", "sort_order": 1, "created_at": "2026-12-02T06:44:07.000Z"}, {"id": 2, "name": "粮油米面", "description": "农家自产，安心主食", "image": "/static/categories/grain.webp", "sort_order": 2, "created_at": "2026-12-02T06:44:07.000Z"}, {"id": 3, "name": "土特产品", "description": "地道风味，乡村好物", "image": "/static/categories/specialty.webp", "sort_order": 3, "created_at": "2026-12-02T06:44:07.000Z"}]}}
+
+### 分页上限验证
+REQ : GET http://127.0.0.1:3000/api/products?pageSize=999
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 6, "category_id": 2, "name": "古法压榨菜籽油", "subtitle": "非转基因 · 2.5L", "price": "75.00", "original_price": "95.00", "stock": 35, "sales": 0, "cover_image": "/static/products/oil.webp", "images": "[\"/static/products/oil.webp\"]", "description": "古法压榨菜籽油——来自乡村振兴帮扶产地的优质农产，非转基因 · 2.5L。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-02T06:44:07.000Z", "category_name": "粮油米面"}, {"id": 5, "category_id": 1, "name": "阳光玫瑰葡萄", "subtitle": "脆甜多汁 · 2斤装", "price": "49.90", "original_price": "69.90", "stock": 8, "sales": 0, "cover_image": "/static/products/grape.webp", "images": "[\"/static/products/grape.webp\"]", "description": "阳光玫瑰葡萄——来自乡村振兴帮扶产地的优质农产，脆甜多汁 · 2斤装。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-02T06:44:07.000Z", "category_name": "新鲜果蔬"}, {"id": 4, "category_id": 3, "name": "现挖土蜂蜜", "subtitle": "深山放养 · 500g", "price": "88.00", "original_price": "108.00", "stock": 45, "sales": 0, "cover_image": "/static/products/honey.webp", "images": "[\"/static/products/honey.webp\"]", "description": "现挖土蜂蜜——来自乡村振兴帮扶产地的优质农产，深山放养 · 500g。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-02T06:44:07.000Z", "category_name": "土特产品"}, {"id": 3, "category_id": 2, "name": "五常稻花香米", "subtitle": "当季新米 · 5kg 装", "price": "59.90", "original_price": "79.90", "stock": 60, "sales": 0, "cover_image": "/static/products/rice.webp", "images": "[\"/static/products/rice.webp\"]", "description": "五常稻花香米——来自乡村振兴帮扶产地的优质农产，当季新米 · 5kg 装。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-02T06:44:07.000Z", "category_name": "粮油米面"}, {"id": 2, "category_id": 3, "name": "高山云雾茶", "subtitle": "手工炒制 · 清香回甘", "price": "68.00", "original_price": "88.00", "stock": 80, "sales": 0, "cover_image": "/static/products/tea.webp", "images": "[\"/static/products/tea.webp\"]", "description": "高山云雾茶——来自乡村振兴帮扶产地的优质农产，手工炒制 · 清香回甘。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-02T06:44:07.000Z", "category_name": "土特产品"}, {"id": 1, "category_id": 1, "name": "阳山蜜桃", "subtitle": "果园现摘 · 甜度 14°+", "price": "39.90", "original_price": "59.90", "stock": 113, "sales": 7, "cover_image": "/static/products/peach.webp", "images": "[\"/static/products/peach.webp\"]", "description": "阳山蜜桃——来自乡村振兴帮扶产地的优质农产，果园现摘 · 甜度 14°+。图片由 AI 生成，仅作课程演示。", "is_ai_generated": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z", "updated_at": "2026-12-13T05:31:07.000Z", "category_name": "新鲜果蔬"}], "total": 6, "page": 1, "pageSize": 50}}
+
+### SQL注入防护验证
+REQ : GET http://127.0.0.1:3000/api/products?keyword=' OR 1=1--
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [], "total": 0, "page": 1, "pageSize": 10}}
+
+### 错误信息不外泄验证
+REQ : GET http://127.0.0.1:3000/api/products/999999
+HTTP: 404
+RESP: {"code": 40401, "message": "商品不存在", "data": null}
+
+### 未鉴权访问购物车
+REQ : GET http://127.0.0.1:3000/api/cart
+HTTP: 401
+RESP: {"code": 40101, "message": "请先登录", "data": null}
+
+### 普通用户越权新增商品
+REQ : POST http://127.0.0.1:3000/api/products
+BODY: {"name": "越权测试", "categoryId": 1, "price": 1, "stock": 1}
+AUTH: Bearer <token>
+HTTP: 403
+RESP: {"code": 40301, "message": "需要管理员权限", "data": null}
+
+### 加入购物车
+REQ : POST http://127.0.0.1:3000/api/cart
+BODY: {"productId": 1, "quantity": 1}
+AUTH: Bearer <token>
+HTTP: 201
+RESP: {"code": 0, "message": "已加入购物车", "data": null}
+
+### 购物车列表
+REQ : GET http://127.0.0.1:3000/api/cart
+AUTH: Bearer <token>
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 10, "productId": 1, "quantity": 1, "productName": "阳山蜜桃", "price": "39.90", "coverImage": "/static/products/peach.webp", "stock": 113, "subtotal": "39.90"}, {"id": 5, "productId": 5, "quantity": 1, "productName": "阳光玫瑰葡萄", "price": "49.90", "coverImage": "/static/products/grape.webp", "stock": 8, "subtotal": "49.90"}], "total": 89.8}}
+
+### 下单(事务)
+REQ : POST http://127.0.0.1:3000/api/orders
+BODY: {"receiverName": "张三", "receiverPhone": "13800138000", "receiverAddress": "四川省成都市示例村1号"}
+AUTH: Bearer <token>
+HTTP: 201
+RESP: {"code": 0, "message": "下单成功", "data": {"order": {"id": 8, "orderNo": "HF1797147268635993", "totalAmount": 89.8}}}
+
+### 订单列表(脱敏)
+REQ : GET http://127.0.0.1:3000/api/orders
+AUTH: Bearer <token>
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 8, "order_no": "HF1797147268635993", "user_id": 2, "total_amount": "89.80", "status": "paid", "receiver_name": "张三", "receiver_phone": "138****8000", "receiver_address": "四川省成都市示例村1号", "remark": "请尽快发货", "created_at": "2026-12-13T07:34:28.000Z", "updated_at": "2026-12-13T07:34:28.000Z", "username": "demo", "receiverPhone": "138****8000"}], "total": 1, "page": 1, "pageSize": 10}}
+
+### AIGC素材列表
+REQ : GET http://127.0.0.1:3000/api/materials
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 8, "name": "古法压榨菜籽油主图", "type": "image", "url": "/static/products/oil.webp", "prompt": "详见 docs/prompts.md", "tool": "AI 图像生成", "seed_value": "oil-2026-007/ca352649", "created_at": "2026-12-10T08:39:18.000Z"}, {"id": 7, "name": "阳光玫瑰葡萄主图", "type": "image", "url": "/static/products/grape.webp", "prompt": "详见 docs/prompts.md", "tool": "AI 图像生成", "seed_value": "grape-2026-006/a0b7bc9c", "created_at": "2026-12-10T08:39:18.000Z"}, {"id": 6, "name": "现挖土蜂蜜主图", "type": "image", "url": "/static/products/honey.webp", "prompt": "详见 docs/prompts.md", "tool": "AI 图像生成", "seed_value": "honey-2026-005/b006265e", "created_at": "2026-12-10T08:39:18.000Z"}, {"id": 5, "name": "五常稻花香米主图", "type": "image", "url": "/static/products/rice.webp", "prompt": "详见 docs/prompts.md", "tool": "AI 图像生成", "seed_value": "rice-2026-004/2f5e9adc", "created_at": "2026-12-10T08:39:18.000Z"}, {"id": 4, "name": "高山云雾茶主图", "type": "image", "url": "/static/products/tea.webp", "prompt": "详见 docs/prompts.md", "tool": "AI 图像生成", "seed_value": "tea-2026-003/e6b3f477", "created_at": "2026-12-10T08:39:18.000Z"}, {"id": 3, "name": "果园宣传短片", "type": "video", "url": "/static/videos/orchard-promo.mp4", "prompt": "详见 docs/prompts.md", "tool": "AI 视频生成", "seed_value": "orchard-2026-008/56752f61", "created_at": "2026-12-02T06:44:07.000Z"}, {"id": 2, "name": "蜜桃商品主图", "type": "image", "url": "/static/products/peach.webp", "prompt": "详见 docs/prompts.md", "tool": "AI 图像生成", "seed_value": "peach-2026-002/09b2fafb", "created_at": "2026-12-02T06:44:07.000Z"}, {"id": 1, "name": "助农商城首页 Banner", "type": "image", "url": "/static/banners/hero.webp", "prompt": "详见 docs/prompts.md", "tool": "AI 图像生成", "seed_value": "farm-2026-001/b0b65bcb", "created_at": "2026-12-02T06:44:07.000Z"}]}}
+
+### 首页轮播
+REQ : GET http://127.0.0.1:3000/api/banners
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 1, "title": "产地直供，丰收到家", "image_url": "/static/banners/hero.webp", "link": "", "sort_order": 1, "status": 1, "created_at": "2026-12-02T06:44:07.000Z"}]}}
+
+### 经营概览(管理员)
+REQ : GET http://127.0.0.1:3000/api/stats/overview
+AUTH: Bearer <token>
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"products": 6, "orders": 8, "sales": 369.1, "users": 10, "lowStock": 1, "pendingOrders": 8}}
+
+### 用户列表(管理员/脱敏)
+REQ : GET http://127.0.0.1:3000/api/users
+AUTH: Bearer <token>
+HTTP: 200
+RESP: {"code": 0, "message": "success", "data": {"list": [{"id": 11, "username": "test_39866972", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-13T05:31:07.000Z"}, {"id": 10, "username": "test_39847931", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-13T05:30:48.000Z"}, {"id": 9, "username": "test_39839493", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-13T05:30:39.000Z"}, {"id": 8, "username": "test_39132667", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-13T05:18:53.000Z"}, {"id": 7, "username": "test_91978587", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-10T08:39:39.000Z"}, {"id": 6, "username": "test_94888830", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-02T07:01:29.000Z"}, {"id": 5, "username": "test_94844530", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-02T07:00:44.000Z"}, {"id": 4, "username": "test_94704574", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-02T06:58:25.000Z"}, {"id": 3, "username": "test_94636494", "nickname": "测试用户", "phone": "138****8000", "role": "user", "avatar": null, "createdAt": "2026-12-02T06:57:17.000Z"}, {"id": 2, "username": "demo", "nickname": "体验用户", "phone": "138****0000", "role": "user", "avatar": null, "createdAt": "2026-12-02T06:44:07.000Z"}, {"id": 1, "username": "admin", "nickname": "助农管理员", "phone": "138****0000", "role": "admin", "avatar": null, "createdAt": "2026-12-02T06:44:07.000Z"}]}}
+
+===CAPTURE_DONE===

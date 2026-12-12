@@ -1,0 +1,29 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px 60px 54px', background: '#FFFFFF' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: '1280px', height: 12, background: '#1E4FA8' }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>移动端：从浏览到下单的五步闭环</Text>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 12 }} />
+  <Box style={{ flexDirection: 'row', gap: 0, marginTop: 22, height: 150, alignItems: 'stretch' }}>
+    <Box style={{ width: 200, padding: 14, background: '#E8EFF8', borderRadius: 8 }}><Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>01 首页</Text><Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.4, marginTop: 8 }}>AI Banner 轮播、分类入口、商品列表</Text></Box>
+    <Box style={{ width: 24, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 24, color: '#3D7BD9' }}>→</Text></Box>
+    <Box style={{ width: 200, padding: 14, background: '#F0F5FC', borderRadius: 8 }}><Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>02 详情</Text><Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.4, marginTop: 8 }}>图片、价格、库存、AI 素材标识</Text></Box>
+    <Box style={{ width: 24, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 24, color: '#3D7BD9' }}>→</Text></Box>
+    <Box style={{ width: 200, padding: 14, background: '#F0F5FC', borderRadius: 8 }}><Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>03 购物车</Text><Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.4, marginTop: 8 }}>加购、改数量、删除、合计金额</Text></Box>
+    <Box style={{ width: 24, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 24, color: '#3D7BD9' }}>→</Text></Box>
+    <Box style={{ width: 200, padding: 14, background: '#F0F5FC', borderRadius: 8 }}><Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>04 结算</Text><Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.4, marginTop: 8 }}>填写收货信息，提交订单</Text></Box>
+    <Box style={{ width: 24, justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 24, color: '#3D7BD9' }}>→</Text></Box>
+    <Box style={{ width: 200, padding: 14, background: '#E8EFF8', borderRadius: 8 }}><Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>05 订单</Text><Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.4, marginTop: 8 }}>订单列表与明细快照查询</Text></Box>
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 20, marginTop: 20, height: 210 }}>
+    <Box style={{ width: 210 }}><Image src="assets/peach.png" style={{ width: 200, height: 150, objectFit: 'cover', borderRadius: 6 }} /><Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>蜜桃 · 生鲜果蔬</Text></Box>
+    <Box style={{ width: 210 }}><Image src="assets/tea.png" style={{ width: 200, height: 150, objectFit: 'cover', borderRadius: 6 }} /><Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>云雾茶 · 土特产品</Text></Box>
+    <Box style={{ width: 210 }}><Image src="assets/rice.png" style={{ width: 200, height: 150, objectFit: 'cover', borderRadius: 6 }} /><Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>稻花香米 · 粮油米面</Text></Box>
+    <Box style={{ flex: 1, padding: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+      <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>同一后端，两个端</Text>
+      <Text style={{ fontSize: 21, lineHeight: 1.5, color: '#1A2230', marginTop: 10 }}>移动端调用与 PC 端完全相同的接口；H5 与微信小程序均由同一套 uni-app 代码编译，已分别构建通过。</Text>
+    </Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 24, flexDirection: 'row', gap: 16 }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>网页前端技术综合大作业 · 陈奕纯</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>06</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,14 @@
+# 素材压缩与格式转换命令输出（2026-12-02）
+
+banners/hero.webp (1536, 1024) 267 KB
+products/peach.webp (1024, 1024) 135 KB
+products/tea.webp (1024, 1024) 94 KB
+products/rice.webp (1024, 1024) 114 KB
+products/honey.webp (1024, 1024) 71 KB
+products/grape.webp (1024, 1024) 70 KB
+products/oil.webp (1024, 1024) 76 KB
+categories/fruit.webp 33 KB
+categories/grain.webp 24 KB
+categories/specialty.webp 23 KB
+
+# 视频：orchard-promo.mp4 1.9 MB，H.264 MP4（AI 工具原生输出）

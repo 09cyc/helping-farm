@@ -1,0 +1,37 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px 60px 54px', background: '#FFFFFF' }}>
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: '1280px', height: 12, background: '#1E4FA8' }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>测试与安全审查：全部留有证据</Text>
+  <Box style={{ height: 1, background: '#D6DCE5', marginTop: 12 }} />
+  <Box style={{ flexDirection: 'row', gap: 20, marginTop: 22, height: 196 }}>
+    <Box style={{ flex: 1, padding: 18, background: '#E8EFF8', borderRadius: 8 }}>
+      <Text style={{ fontSize: 72, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1 }}>10/10</Text>
+      <Text style={{ fontSize: 22, color: '#1A2230', marginTop: 12 }}>接口自动化用例通过</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>命令输出存于 evidence 目录</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 18, background: '#F0F5FC', borderRadius: 8 }}>
+      <Text style={{ fontSize: 72, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1 }}>8/8</Text>
+      <Text style={{ fontSize: 22, color: '#1A2230', marginTop: 12 }}>必查合规项全部通过</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>每项均写明检查方法与证据</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: 18, background: '#E8EFF8', borderRadius: 8 }}>
+      <Text style={{ fontSize: 72, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1 }}>2/2</Text>
+      <Text style={{ fontSize: 22, color: '#1A2230', marginTop: 12 }}>H5 与微信小程序构建成功</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 6 }}>同一套 uni-app 源码编译</Text>
+    </Box>
+  </Box>
+  <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C', marginTop: 24 }}>八项检查结论</Text>
+  <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12, height: 250 }}>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>SQL 注入 · 参数化占位符</Text></Box>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>XSS · 文本插值无 v-html</Text></Box>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>越权 · JWT + 角色双校验</Text></Box>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>敏感信息 · 脱敏 + 无明文</Text></Box>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>AI 素材标识 · 水印 + 角标</Text></Box>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>开源引用 · MIT 许可声明</Text></Box>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>接口限流 · 429 / 42901</Text></Box>
+    <Box style={{ width: 272, height: 52, padding: 12, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 6 }}><Text style={{ fontSize: 19, color: '#1A2230' }}>移动端兼容 · 双端构建验证</Text></Box>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, bottom: 24, flexDirection: 'row', gap: 16 }}>
+    <Text style={{ fontSize: 14, color: '#8B97A8' }}>网页前端技术综合大作业 · 陈奕纯</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>08</Text>
+  </Box>
+</Slide>

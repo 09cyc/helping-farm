@@ -1,0 +1,74 @@
+
+> helpingfarm-server@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: 00 后端服务与数据库可用
+ok 1 - 00 后端服务与数据库可用
+  ---
+  duration_ms: 56.0463
+  type: 'test'
+  ...
+# Subtest: 01 注册 / 登录 / 脱敏：响应中不含 password_hash，手机号中间四位打码
+ok 2 - 01 注册 / 登录 / 脱敏：响应中不含 password_hash，手机号中间四位打码
+  ---
+  duration_ms: 757.3912
+  type: 'test'
+  ...
+# Subtest: 02 分页参数上限：pageSize=999 被截断为 50
+ok 3 - 02 分页参数上限：pageSize=999 被截断为 50
+  ---
+  duration_ms: 11.3404
+  type: 'test'
+  ...
+# Subtest: 03 SQL 注入防护：恶意 keyword 不报错、不返回全表
+ok 4 - 03 SQL 注入防护：恶意 keyword 不报错、不返回全表
+  ---
+  duration_ms: 22.8619
+  type: 'test'
+  ...
+# Subtest: 04 越权访问：普通用户调用管理员接口返回 403
+ok 5 - 04 越权访问：普通用户调用管理员接口返回 403
+  ---
+  duration_ms: 11.2267
+  type: 'test'
+  ...
+# Subtest: 05 未鉴权访问购物车返回 401
+ok 6 - 05 未鉴权访问购物车返回 401
+  ---
+  duration_ms: 10.441
+  type: 'test'
+  ...
+# Subtest: 06 错误信息不外泄：不存在的商品返回友好提示，无 SQL/堆栈
+ok 7 - 06 错误信息不外泄：不存在的商品返回友好提示，无 SQL/堆栈
+  ---
+  duration_ms: 9.8369
+  type: 'test'
+  ...
+# Subtest: 07 XSS 输入：script 标签作为纯文本存储，不作为 HTML 执行
+ok 8 - 07 XSS 输入：script 标签作为纯文本存储，不作为 HTML 执行
+  ---
+  duration_ms: 39.9765
+  type: 'test'
+  ...
+# Subtest: 08 下单事务：购物车扣减、库存减少、订单手机号脱敏
+ok 9 - 08 下单事务：购物车扣减、库存减少、订单手机号脱敏
+  ---
+  duration_ms: 137.1565
+  type: 'test'
+  ...
+# Subtest: 09 限流：登录接口 15 分钟内超过 20 次返回 429
+ok 10 - 09 限流：登录接口 15 分钟内超过 20 次返回 429
+  ---
+  duration_ms: 146.2964
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1472.4623

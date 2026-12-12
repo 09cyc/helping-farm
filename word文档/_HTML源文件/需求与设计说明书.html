@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>乡村振兴助农商城 —— 需求与设计说明书</title>
+<style>
+:root {
+  --fs-cover-title: 30pt;
+  --fs-h1: 18pt;
+  --fs-h2: 15pt;
+  --fs-h3: 13pt;
+  --fs-body: 12pt;
+  --fs-small: 10.5pt;
+  --ff-body: "SimSun", "宋体", serif;
+  --ff-heading: "SimHei", "黑体", sans-serif;
+  --ff-mono: "Consolas", "Courier New", monospace;
+  --fw-bold: 700;
+  --color-primary: #000000;
+  --color-text: #000000;
+  --color-muted: #000000;
+  --color-border: #000000;
+  --color-bg: #FFFFFF;
+  --spacing-paragraph: 0.6em;
+  --spacing-section: 1.4em;
+  --margin-page: 2.6cm;
+  --page-content-width: 15.6cm;
+}
+@page {
+  margin: var(--margin-page);
+  @bottom-center { content: counter(page); font-size: var(--fs-small); }
+}
+@page cover {
+  margin: var(--margin-page);
+  @bottom-center { content: none; }
+}
+section[role="cover"] { page: cover; }
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto; margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+p { text-indent: 2em; text-align: justify; font-size: var(--fs-body); font-family: var(--ff-body); margin: var(--spacing-paragraph) 0; }
+h1 { font-family: var(--ff-heading); font-size: var(--fs-h1); color: var(--color-primary); font-weight: var(--fw-bold); margin-top: var(--spacing-section); margin-bottom: 0.6em; text-indent: 0; }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); color: var(--color-text); font-weight: var(--fw-bold); margin-top: 1.1em; margin-bottom: 0.5em; text-indent: 0; }
+h3 { font-family: var(--ff-heading); font-size: var(--fs-h3); font-weight: var(--fw-bold); margin-top: 0.9em; margin-bottom: 0.4em; text-indent: 0; }
+ul, ol { margin: var(--spacing-paragraph) 0; text-indent: 0; }
+li { font-family: var(--ff-body); font-size: var(--fs-body); text-indent: 0; margin: 0.2em 0; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-size: var(--fs-small); }
+th, td { border: 1px solid var(--color-border); padding: 5px 7px; text-align: left; vertical-align: top; font-family: var(--ff-body); }
+th { background: var(--color-bg); font-weight: var(--fw-bold); color: var(--color-text); }
+p.callout { border-left: 3px solid var(--color-primary); background: var(--color-bg); padding: 8px 10px; color: var(--color-muted); text-indent: 0; }
+pre.code-block { font-family: var(--ff-mono); font-size: var(--fs-small); background: var(--color-bg); border: 1px solid var(--color-border); padding: 10px; white-space: pre-wrap; text-indent: 0; margin: 0.8em 0; }
+code { font-family: var(--ff-mono); font-size: var(--fs-small); }
+.cover-title { font-family: var(--ff-heading); font-size: var(--fs-cover-title); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; margin-top: 4.5cm; line-height: 1.4; }
+.cover-subtitle { font-family: var(--ff-heading); font-size: var(--fs-h2); color: var(--color-muted); text-align: center; text-indent: 0; margin-top: 0.6em; }
+.cover-date { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-muted); text-align: center; text-indent: 0; margin-top: 5cm; }
+.cover-meta { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-muted); text-align: center; text-indent: 0; margin: 0.3em 0; }
+nav.doc-toc { text-indent: 0; }
+.toc-title { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; margin-bottom: 1em; }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; text-indent: 0; }
+.toc-list li { font-family: var(--ff-body); font-size: var(--fs-body); text-indent: 0; margin: 0.45em 0; }
+.toc-list li.toc-sub { font-size: var(--fs-small); color: var(--color-muted); margin-left: 1.5em; }
+</style>
+</head>
+<body>
+<section role="cover">
+  <p class="cover-title">乡村振兴助农商城 —— 需求与设计说明书</p>
+  <p class="cover-subtitle">网页前端技术综合大作业</p>
+  <p class="cover-date">2026-12-02</p>
+  <p class="cover-meta">项目代号：HelpingFarm（助农优选）</p><p class="cover-meta">技术栈：Vue 3 / uni-app / Express + MySQL / AIGC</p>
+</section>
+<section role="cover">
+  <nav class="doc-toc" aria-label="文档目录"><p class="toc-title">目录</p><ol class="toc-list"><li class="toc-sub"><a href="#section-1">一、项目背景</a></li><li class="toc-sub"><a href="#section-2">二、用户角色</a></li><li class="toc-sub"><a href="#section-3">三、功能清单（含优先级）</a></li><li class="toc-sub"><a href="#section-4">四、数据库设计</a></li><li class="toc-sub"><a href="#section-8">五、接口清单（RESTful）</a></li><li class="toc-sub"><a href="#section-9">六、页面原型草图</a></li><li class="toc-sub"><a href="#section-10">七、风险与合规说明</a></li><li class="toc-sub"><a href="#section-11">八、分工与进度（单人承担全部角色）</a></li><li class="toc-sub"><a href="#section-12">九、Git 规范</a></li><li class="toc-sub"><a href="#section-13">十、AI 使用与人工决策边界</a></li></ol></nav>
+</section>
+<section role="body" data-page-restart="1">
+<p class="callout">&nbsp;&nbsp;课程：网页前端技术综合大作业</p>
+<p class="callout">&nbsp;&nbsp;项目代号：HelpingFarm（助农优选）</p>
+<p class="callout">&nbsp;&nbsp;技术栈：Vue 3 + Element Plus（PC 管理端） / uni-app（移动端） / Express + MySQL（后端） / AIGC 素材</p>
+<p class="callout">&nbsp;&nbsp;版本：v1.0　日期：2026-12-02</p>
+<h2 id="section-1">一、项目背景</h2>
+<p>乡村振兴是国家长期战略，农产品从田间到餐桌的中间环节多、信息不对称，优质农产品常常"养在深闺人未识"。本项目构建一个轻量级的助农商城：</p>
+<ul><li><strong>消费者</strong>可浏览产地直供农产品、查看图文详情、加入购物车并下单；</li><li><strong>农户/运营人员</strong>通过 PC 管理端维护商品、分类、订单与 AIGC 宣传素材；</li><li>全站图片、Banner 与演示视频由 AIGC 工具生成并标注，探索"AI 内容 + 多端应用"的整合实践。</li></ul>
+<p>项目定位为<strong>课程综合实战</strong>，不涉及真实支付、真实物流与真实个人信息收集。</p>
+<h2 id="section-2">二、用户角色</h2>
+<table class="data-table"><thead><tr><th>角色</th><th>说明</th><th>主要权限</th></tr></thead><tbody><tr><td>游客</td><td>未登录的移动端访问者</td><td>浏览商品/分类、查看商品详情；加购与下单时提示登录</td></tr><tr><td>普通用户</td><td>注册消费者</td><td>浏览、购物车、下单、查看自己的订单、维护个人资料</td></tr><tr><td>管理员</td><td>后台运营人员（初始账号 admin）</td><td>商品/分类/订单/素材/轮播图管理、查看经营统计、用户列表</td></tr></tbody></table>
+<h2 id="section-3">三、功能清单（含优先级）</h2>
+<table class="data-table"><thead><tr><th>编号</th><th>模块</th><th>功能</th><th>优先级</th><th>端</th></tr></thead><tbody><tr><td>F01</td><td>账号</td><td>注册 / 登录（JWT）/ 个人资料</td><td>P0</td><td>移动 + PC</td></tr><tr><td>F02</td><td>商品</td><td>商品列表（分页/分类/关键词搜索）</td><td>P0</td><td>移动 + PC</td></tr><tr><td>F03</td><td>商品</td><td>商品详情（图文、价格、库存、AI 标识）</td><td>P0</td><td>移动</td></tr><tr><td>F04</td><td>商品</td><td>商品新增 / 编辑 / 上下架 / 删除</td><td>P0</td><td>PC</td></tr><tr><td>F05</td><td>分类</td><td>分类列表与增删改</td><td>P0</td><td>PC + 移动</td></tr><tr><td>F06</td><td>购物车</td><td>加购 / 改数量 / 删除 / 清空 / 合计</td><td>P0</td><td>移动</td></tr><tr><td>F07</td><td>订单</td><td>下单（库存校验、事务扣减）/ 我的订单 / 订单详情</td><td>P0</td><td>移动</td></tr><tr><td>F08</td><td>订单</td><td>订单列表 / 发货 / 完成 / 取消</td><td>P0</td><td>PC</td></tr><tr><td>F09</td><td>素材</td><td>AIGC 素材列表与提示词追溯</td><td>P1</td><td>PC + 移动</td></tr><tr><td>F10</td><td>轮播</td><td>首页 Banner 配置</td><td>P1</td><td>PC + 移动</td></tr><tr><td>F11</td><td>统计</td><td>商品数 / 订单数 / 销售额 / 低库存预警</td><td>P1</td><td>PC</td></tr><tr><td>F12</td><td>评价</td><td>商品评价与评分</td><td>P2</td><td>移动</td></tr><tr><td>F13</td><td>搜索</td><td>历史搜索与热门推荐</td><td>P2</td><td>移动</td></tr><tr><td>F14</td><td>地址</td><td>多收货地址管理（当前下单内嵌单地址）</td><td>P2</td><td>移动</td></tr></tbody></table>
+<h2 id="section-4">四、数据库设计</h2>
+<h3 id="section-5">4.1 ER 关系（Mermaid）</h3>
+<pre class="code-block">erDiagram
+    USERS ||--o{ CART_ITEMS : "加入"
+    USERS ||--o{ ORDERS : "下单"
+    CATEGORIES ||--o{ PRODUCTS : "归类"
+    PRODUCTS ||--o{ CART_ITEMS : "被加入"
+    PRODUCTS ||--o{ ORDER_ITEMS : "售出"
+    ORDERS ||--|{ ORDER_ITEMS : "包含"
+    USERS {
+        bigint id PK
+        varchar username UK
+        varchar password_hash
+        varchar role
+        varchar phone
+    }
+    CATEGORIES {
+        bigint id PK
+        varchar name
+        int sort_order
+    }
+    PRODUCTS {
+        bigint id PK
+        bigint category_id FK
+        varchar name
+        decimal price
+        int stock
+        tinyint status
+    }
+    CART_ITEMS {
+        bigint id PK
+        bigint user_id FK
+        bigint product_id FK
+        int quantity
+    }
+    ORDERS {
+        bigint id PK
+        varchar order_no UK
+        bigint user_id FK
+        decimal total_amount
+        varchar status
+    }
+    ORDER_ITEMS {
+        bigint id PK
+        bigint order_id FK
+        bigint product_id FK
+        int quantity
+    }
+    MATERIALS {
+        bigint id PK
+        varchar name
+        varchar type
+        varchar url
+        text prompt
+    }
+    BANNERS {
+        bigint id PK
+        varchar title
+        varchar image_url
+        int sort_order
+    }</pre>
+<h3 id="section-6">4.2 表结构</h3>
+<table class="data-table"><thead><tr><th>表名</th><th>字段</th><th>类型</th><th>约束</th><th>说明</th></tr></thead><tbody><tr><td>users</td><td>id</td><td>BIGINT</td><td>PK, AUTO_INCREMENT</td><td>用户 ID</td></tr><tr><td></td><td>username</td><td>VARCHAR(50)</td><td>UNIQUE, NOT NULL</td><td>登录名</td></tr><tr><td></td><td>password_hash</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>bcrypt 哈希，不对外返回</td></tr><tr><td></td><td>nickname</td><td>VARCHAR(50)</td><td></td><td>昵称</td></tr><tr><td></td><td>phone</td><td>VARCHAR(20)</td><td></td><td>手机号（返回时脱敏）</td></tr><tr><td></td><td>role</td><td>ENUM('user','admin')</td><td>DEFAULT 'user'</td><td>角色</td></tr><tr><td></td><td>avatar</td><td>VARCHAR(255)</td><td></td><td>头像 URL</td></tr><tr><td></td><td>created_at / updated_at</td><td>DATETIME</td><td></td><td>时间戳</td></tr><tr><td>categories</td><td>id</td><td>BIGINT</td><td>PK</td><td>分类 ID</td></tr><tr><td></td><td>name</td><td>VARCHAR(50)</td><td>NOT NULL</td><td>分类名</td></tr><tr><td></td><td>description</td><td>VARCHAR(255)</td><td></td><td>描述</td></tr><tr><td></td><td>image</td><td>VARCHAR(255)</td><td></td><td>分类图</td></tr><tr><td></td><td>sort_order</td><td>INT</td><td>DEFAULT 0</td><td>排序，索引</td></tr><tr><td>products</td><td>id</td><td>BIGINT</td><td>PK</td><td>商品 ID</td></tr><tr><td></td><td>category_id</td><td>BIGINT</td><td>FK→categories.id</td><td>分类</td></tr><tr><td></td><td>name / subtitle</td><td>VARCHAR(100/200)</td><td>NOT NULL</td><td>名称/副标题</td></tr><tr><td></td><td>price / original_price</td><td>DECIMAL(10,2)</td><td>NOT NULL</td><td>现价/原价</td></tr><tr><td></td><td>stock / sales</td><td>INT</td><td>DEFAULT 0</td><td>库存/销量</td></tr><tr><td></td><td>cover_image</td><td>VARCHAR(255)</td><td></td><td>封面</td></tr><tr><td></td><td>images</td><td>TEXT</td><td></td><td>JSON 数组</td></tr><tr><td></td><td>description</td><td>TEXT</td><td></td><td>详情</td></tr><tr><td></td><td>is_ai_generated</td><td>TINYINT</td><td>DEFAULT 1</td><td>AI 素材标识</td></tr><tr><td></td><td>status</td><td>TINYINT</td><td>DEFAULT 1</td><td>1 上架 / 0 下架</td></tr><tr><td></td><td>created_at / updated_at</td><td>DATETIME</td><td></td><td>时间戳，索引</td></tr><tr><td>cart_items</td><td>id</td><td>BIGINT</td><td>PK</td><td>购物车项</td></tr><tr><td></td><td>user_id / product_id</td><td>BIGINT</td><td>FK</td><td>联合索引 (user_id,product_id) UNIQUE</td></tr><tr><td></td><td>quantity</td><td>INT</td><td>NOT NULL</td><td>数量</td></tr><tr><td>orders</td><td>id</td><td>BIGINT</td><td>PK</td><td>订单 ID</td></tr><tr><td></td><td>order_no</td><td>VARCHAR(32)</td><td>UNIQUE</td><td>订单号</td></tr><tr><td></td><td>user_id</td><td>BIGINT</td><td>FK</td><td>下单人</td></tr><tr><td></td><td>total_amount</td><td>DECIMAL(10,2)</td><td>NOT NULL</td><td>实付金额</td></tr><tr><td></td><td>status</td><td>ENUM('pending','paid','shipped','completed','cancelled')</td><td></td><td>状态</td></tr><tr><td></td><td>receiver_name / receiver_phone / receiver_address</td><td>VARCHAR</td><td></td><td>收货信息（手机号脱敏返回）</td></tr><tr><td></td><td>remark</td><td>VARCHAR(255)</td><td></td><td>备注</td></tr><tr><td>order_items</td><td>id</td><td>BIGINT</td><td>PK</td><td>明细 ID</td></tr><tr><td></td><td>order_id / product_id</td><td>BIGINT</td><td>FK</td><td>索引</td></tr><tr><td></td><td>product_name / product_image</td><td>VARCHAR</td><td></td><td>下单快照</td></tr><tr><td></td><td>price / quantity / subtotal</td><td>DECIMAL/INT</td><td></td><td>价格快照</td></tr><tr><td>materials</td><td>id, name, type, url, prompt, tool, seed_value, created_at</td><td></td><td></td><td>AIGC 素材追溯</td></tr><tr><td>banners</td><td>id, title, image_url, link, sort_order, status</td><td></td><td></td><td>首页轮播</td></tr></tbody></table>
+<p>完整建表 SQL 见 <code>database.sql</code>。</p>
+<h3 id="section-7">4.3 安全设计</h3>
+<ul><li>所有 SQL 一律使用 <code>mysql2/promise</code> 占位符参数化查询；</li><li>密码使用 <code>bcryptjs</code>（cost 10）哈希存储；</li><li>认证采用 JWT（<code>Authorization: Bearer &lt;token&gt;</code>），管理员接口二次校验 role；</li><li>分页 <code>pageSize</code> 硬上限 50，超出自动截断；</li><li>统一错误处理器只返回业务错误码与友好信息，堆栈仅写服务端日志；</li><li>手机号中间四位脱敏；商品详情 <code>description</code> 前端用纯文本渲染，不 <code>v-html</code>；</li><li>全局限流：每 IP 15 分钟 300 次；登录接口单独 15 分钟 20 次。</li></ul>
+<h2 id="section-8">五、接口清单（RESTful）</h2>
+<p>基地址：<code>http://localhost:3000/api</code></p>
+<table class="data-table"><thead><tr><th>方法</th><th>路径</th><th>说明</th><th>鉴权</th></tr></thead><tbody><tr><td>POST</td><td>/auth/register</td><td>用户注册</td><td>否</td></tr><tr><td>POST</td><td>/auth/login</td><td>登录返回 JWT</td><td>否（限流）</td></tr><tr><td>GET</td><td>/auth/profile</td><td>当前用户资料</td><td>是</td></tr><tr><td>GET</td><td>/categories</td><td>分类列表</td><td>否</td></tr><tr><td>POST</td><td>/categories</td><td>新增分类</td><td>管理员</td></tr><tr><td>PUT</td><td>/categories/:id</td><td>修改分类</td><td>管理员</td></tr><tr><td>DELETE</td><td>/categories/:id</td><td>删除分类</td><td>管理员</td></tr><tr><td>GET</td><td>/products</td><td>商品列表（page/pageSize/categoryId/keyword）</td><td>否</td></tr><tr><td>GET</td><td>/products/:id</td><td>商品详情</td><td>否</td></tr><tr><td>POST</td><td>/products</td><td>新增商品</td><td>管理员</td></tr><tr><td>PUT</td><td>/products/:id</td><td>修改商品</td><td>管理员</td></tr><tr><td>DELETE</td><td>/products/:id</td><td>删除商品</td><td>管理员</td></tr><tr><td>GET</td><td>/cart</td><td>当前用户购物车（含商品快照）</td><td>是</td></tr><tr><td>POST</td><td>/cart</td><td>加入购物车 {productId,quantity}</td><td>是</td></tr><tr><td>PUT</td><td>/cart/:id</td><td>修改数量 {quantity}</td><td>是</td></tr><tr><td>DELETE</td><td>/cart/:id</td><td>删除购物车项</td><td>是</td></tr><tr><td>DELETE</td><td>/cart</td><td>清空购物车</td><td>是</td></tr><tr><td>GET</td><td>/orders</td><td>订单列表（管理员可看全部）</td><td>是</td></tr><tr><td>GET</td><td>/orders/:id</td><td>订单详情（含明细）</td><td>是</td></tr><tr><td>POST</td><td>/orders</td><td>下单 {receiverName,receiverPhone,receiverAddress,remark}</td><td>是</td></tr><tr><td>PUT</td><td>/orders/:id/status</td><td>更新订单状态 {status}</td><td>管理员</td></tr><tr><td>GET</td><td>/materials</td><td>AIGC 素材列表</td><td>否</td></tr><tr><td>POST</td><td>/materials</td><td>新增素材记录</td><td>管理员</td></tr><tr><td>GET</td><td>/banners</td><td>首页轮播</td><td>否</td></tr><tr><td>POST/PUT/DELETE</td><td>/banners[/:id]</td><td>轮播管理</td><td>管理员</td></tr><tr><td>GET</td><td>/stats/overview</td><td>经营概览</td><td>管理员</td></tr></tbody></table>
+<p>统一响应结构：</p>
+<pre class="code-block">{ "code": 0, "message": "success", "data": {} }</pre>
+<p>错误示例：</p>
+<pre class="code-block">{ "code": 40001, "message": "参数校验失败", "data": null }</pre>
+<p>完整接口文档（含真实请求/响应示例）：<code>接口文档.md</code></p>
+<h2 id="section-9">六、页面原型草图</h2>
+<p><strong>移动端（uni-app）</strong></p>
+<pre class="code-block">┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+│ 助农优选  🔍  │  │  分类导航     │  │  商品详情     │  │  购物车       │
+├──────────────┤  ├──────────────┤  ├──────────────┤  ├──────────────┤
+│  [AI Banner] │  │ 果疏 粮油 特产│  │  [大图轮播]   │  │ ☑ 苹果 ¥29.9 │
+│  产地直供     │  │              │  │ ¥29.9 / ¥39  │  │   数量 - 2 +  │
+│  ┌──┐ ┌──┐   │  │  ┌──┐ ┌──┐   │  │ [AI 标识]    │  │ ☑ 蜂蜜 ¥58   │
+│  │图│ │图│   │  │  │图│ │图│   │  │ 库存/销量    │  │              │
+│  └──┘ └──┘   │  │  └──┘ └──┘   │  │ [加入购物车] │  │ 合计 ¥117.9  │
+│ 价格/名称    │  │ 价格/名称    │  │ [立即购买]   │  │ [去结算]     │
+├──────────────┤  ├──────────────┤  ├──────────────┤  ├──────────────┤
+│首页 分类 购物车 我的│首页 分类 购物车 我的│ 返回 购物车 收藏│首页 分类 购物车 我的│
+└──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘</pre>
+<p><strong>PC 管理端（Vue 3 + Element Plus）</strong></p>
+<pre class="code-block">┌────────┬─────────────────────────────────────────────┐
+│ 助农优选│ 顶部：面包屑 / 管理员 / 退出                 │
+│ 管理后台├─────────────────────────────────────────────┤
+│        │  ┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐   │
+│ ▸ 仪表盘│  │商品总数│ │订单总数│ │销售额 │ │低库存 │   │
+│ ▸ 商品  │  └───────┘ └───────┘ └───────┘ └───────┘   │
+│ ▸ 分类  │  ┌───────────────────────────────────────┐  │
+│ ▸ 订单  │  │ 商品列表 [新增] 搜索 筛选              │  │
+│ ▸ 素材  │  │ 图片 | 名称 | 分类 | 价格 | 库存 | 操作 │  │
+│ ▸ 轮播  │  └───────────────────────────────────────┘  │
+│ ▸ 用户  │                                             │
+└────────┴─────────────────────────────────────────────┘</pre>
+<h2 id="section-10">七、风险与合规说明</h2>
+<table class="data-table"><thead><tr><th>风险点</th><th>说明</th><th>应对措施</th></tr></thead><tbody><tr><td>食品安全与虚假宣传</td><td>商品功效描述可能夸大</td><td>文案仅描述产地与客观属性，不写治疗功效；人工复核商品详情</td></tr><tr><td>用户隐私</td><td>手机号、收货地址属于个人信息</td><td>最小化收集；接口返回脱敏；不接入真实支付；数据库中无身份证等敏感字段</td></tr><tr><td>内容审核</td><td>商品图文由 AI 生成</td><td>所有 AI 素材有可见"AI 生成"标识；建立素材来源与授权清单；人工审核后上架</td></tr><tr><td>账号越权</td><td>普通用户调用管理员接口</td><td>JWT + role 双重校验；后端每个管理接口均挂 <code>requireAdmin</code></td></tr><tr><td>注入与脚本攻击</td><td>SQL 注入 / XSS</td><td>全参数化查询；前端禁止 <code>v-html</code> 渲染用户输入；输出编码</td></tr><tr><td>开源合规</td><td>第三方依赖与素材</td><td>保留 LICENSE 声明；AI 生成素材按平台条款标注来源与生成参数</td></tr></tbody></table>
+<h2 id="section-11">八、分工与进度（单人承担全部角色）</h2>
+<table class="data-table"><thead><tr><th>任务</th></tr></thead><tbody><tr><td>选题、需求拆解、表结构与接口约定</td></tr><tr><td>Git 仓库、提交规范、三端共用 <code>.lingma/rules</code></td></tr><tr><td>Express 后端与接口自测（10 用例）</td></tr><tr><td>Vue 3 + Element Plus PC 管理端（7 页）</td></tr><tr><td>uni-app 移动端（10 页，H5 + 微信小程序）</td></tr><tr><td>AIGC 素材生成、压缩与授权清单</td></tr><tr><td>安全/功能测试、测试报告、AI 使用声明</td></tr><tr><td>打包验证、答辩 PPT 与讲解稿</td></tr></tbody></table>
+<p class="callout">&nbsp;&nbsp;说明：本人单人完成全部角色（产品、后端、PC 前端、移动前端、素材、测试、答辩）。开发顺序按上表执行；P0/P1 全部交付，P2（评价、搜索历史、多地址）按优先级取舍未实现，已在第三章标注。</p>
+<h2 id="section-12">九、Git 规范</h2>
+<ul><li>分支：<code>main</code>（可运行发布）/ <code>develop</code>（集成）/ <code>feature-xxx</code>（功能分支）/ <code>fix-xxx</code>（修复）</li><li>提交信息：<code>&lt;type&gt;: &lt;描述&gt;</code>，type 取 <code>feat | fix | docs | test | refactor | chore</code></li><li>示例：<code>feat: 新增商品列表接口</code>、<code>fix: 购物车数量校验</code></li><li>仓库：本地仓库 <code>D:\vue-work\big\.git</code>（无远程时以本地仓库地址提交）</li></ul>
+<h2 id="section-13">十、AI 使用与人工决策边界</h2>
+<p>本项目使用 AI 辅助生成需求拆解建议、后端分层代码、前端页面脚手架、AIGC 图片与视频素材提示词；<strong>选题、功能优先级、数据库主键与关系、接口约定、安全策略、素材是否采用、最终代码审查均由人工决策并逐项验证</strong>。详见 <code>AI使用声明.md</code> 与 <code>prompts.md</code>。</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#0E3F8C' }}>
+  <Image src="assets/cover.png" style={{ position: 'absolute', top: 0, left: 0, width: '1280px', height: '720px', objectFit: 'cover' }} />
+  <Box style={{ position: 'absolute', top: 0, left: 0, width: '1280px', height: '720px', background: 'linear-gradient(90deg, rgba(10,45,105,.94) 0%, rgba(10,45,105,.72) 46%, rgba(10,45,105,.18) 100%)' }} />
+  <Box style={{ position: 'absolute', top: 92, left: 72, width: 820 }}>
+    <Text style={{ fontSize: 20, color: '#BFD4F2', letterSpacing: 2 }}>网页前端技术综合大作业 · 综合实战</Text>
+    <Text style={{ fontSize: 62, fontWeight: 'bold', color: '#FFFFFF', marginTop: 18, lineHeight: 1.15 }}>乡村振兴助农商城</Text>
+    <Text style={{ fontSize: 24, color: '#DCE8F8', marginTop: 14 }}>HelpingFarm · AIGC 驱动的跨平台交互应用</Text>
+    <Box style={{ width: 180, height: 3, background: '#FFC107', marginTop: 26 }} />
+    <Text style={{ fontSize: 22, color: '#FFFFFF', marginTop: 28, lineHeight: 1.6 }}>汇报人：陈奕纯　学号：2420505110</Text>
+    <Text style={{ fontSize: 18, color: '#BFD4F2', marginTop: 8 }}>2026 年 12 月 2 日</Text>
+  </Box>
+  <Text style={{ position: 'absolute', right: 72, bottom: 70, fontSize: 15, color: '#FFFFFF', opacity: 0.8 }}>图片由 AI 生成</Text>
+</Slide>
