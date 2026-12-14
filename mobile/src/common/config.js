@@ -1,12 +1,12 @@
 /*
  @FILE-DOC 移动端环境配置
 导出：
-  - BASE_URL：后端接口基地址，默认 http://10.245.121.253:3000/api；
-  - STATIC_BASE：静态素材基地址 http://10.245.121.253:3000（对应后端 /static 目录）。
+  - BASE_URL：后端接口基地址，默认 http://10.245.123.175:3000/api；
+  - STATIC_BASE：静态素材基地址 http://10.245.123.175:3000（对应后端 /static 目录）。
 真机/微信小程序调试：把 127.0.0.1 改为电脑局域网 IP，并在微信开发者工具勾选「不校验合法域名」。
 */
 // 后端接口基地址
 // H5：本机运行后端时使用 127.0.0.1；微信小程序真机/模拟器请改为电脑局域网 IP，
 // 并在微信开发者工具中勾选「不校验合法域名、web-view、TLS 版本以及 HTTPS 证书」。
-export const BASE_URL = 'http://10.245.121.253:3000/api';
-export const STATIC_BASE = 'http://10.245.121.253:3000';
+export const BASE_URL = 'http://10.245.123.175:3000/api';
+export const STATIC_BASE = 'http://10.245.123.175:3000';
