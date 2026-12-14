@@ -74,56 +74,26 @@ nav.doc-toc { text-indent: 0; }
   <p class="cover-meta">学号：2420505110</p><p class="cover-meta">姓名：陈奕纯</p>
 </section>
 <section role="cover">
-  <nav class="doc-toc" aria-label="文档目录"><p class="toc-title">目录</p><ol class="toc-list"><li class="toc-sub"><a href="#section-2">1. 首页 Banner（banners/hero.webp）</a></li><li class="toc-sub"><a href="#section-3">2. 商品图（products/peach.webp）</a></li><li class="toc-sub"><a href="#section-4">3. 商品图（products/tea.webp）</a></li><li class="toc-sub"><a href="#section-5">4. 商品图（products/rice.webp）</a></li><li class="toc-sub"><a href="#section-6">5. 商品图（products/honey.webp）</a></li><li class="toc-sub"><a href="#section-7">6. 商品图（products/grape.webp）</a></li><li class="toc-sub"><a href="#section-8">7. 商品图（products/oil.webp）</a></li><li class="toc-sub"><a href="#section-9">8. 宣传短片（videos/orchard-promo.mp4）</a></li><li class="toc-sub"><a href="#section-10">格式与压缩记录</a></li><li class="toc-sub"><a href="#section-11">人工审核结论</a></li></ol></nav>
+  <nav class="doc-toc" aria-label="文档目录"><p class="toc-title">目录</p><ol class="toc-list"><li class="toc-sub"><a href="#section-1">1. 首页 Banner</a></li><li class="toc-sub"><a href="#section-2">2. 蜜桃（products/peach.webp）</a></li><li class="toc-sub"><a href="#section-3">3. 云雾茶（products/tea.webp）</a></li><li class="toc-sub"><a href="#section-4">4. 稻花香米（products/rice.webp）</a></li><li class="toc-sub"><a href="#section-5">5. 土蜂蜜（products/honey.webp）</a></li><li class="toc-sub"><a href="#section-6">6. 阳光玫瑰（products/grape.webp）</a></li><li class="toc-sub"><a href="#section-7">7. 菜籽油（products/oil.webp）</a></li><li class="toc-sub"><a href="#section-8">8. 宣传短片（videos/orchard-promo.mp4）</a></li></ol></nav>
 </section>
 <section role="body" data-page-restart="1">
-<p class="callout">&nbsp;&nbsp;记录原则：每条素材均保留<strong>提示词原文、所用工具、生成时间、种子/追溯标识、人工修改</strong>。</p>
-<p class="callout">&nbsp;&nbsp;本项目的图像与视频均由 AI 工具生成；工具接口未返回随机种子参数值，故以「提示词 + 生成时间戳 + 原始文件 + 本地追溯种子值」作为可追溯标识。</p>
-<p class="callout">&nbsp;&nbsp;生成时间均为 2026-12-02（GMT+8），原始 PNG 保存在 <code>assets/generated/</code>，成品为 WebP/MP4。</p>
-<h3 id="section-1">追溯种子值说明（重要）</h3>
-<p>生成工具未提供可读取的随机种子（seed）参数。为保证"种子值可追溯"且<strong>不虚构模型参数</strong>，本项目为每条素材计算一个可复现的<strong>本地追溯种子值</strong>：</p>
-<pre class="code-block">本地追溯种子 = SHA-256( 追溯标识 | 生成时间 | 提示词首句 ) 取前 8 位十六进制</pre>
-<p>该值是本项目自定义的<strong>追溯哈希</strong>，不是模型生成时的随机种子；其作用是让任意一条素材都能由公开记录重新计算、核对，且与数据库 <code>materials.seed_value</code>、管理端素材列表中的值一一对应。计算方式见下表：</p>
-<table class="data-table"><thead><tr><th>素材</th><th>追溯标识</th><th>本地追溯种子值</th><th>计算输入（标识｜生成时间｜提示词首句）</th></tr></thead><tbody><tr><td>Banner</td><td><code>farm-2026-001</code></td><td><code>b0b65bcb</code></td><td>标识 + 14:46:06 + "Wide banner image..."</td></tr><tr><td>蜜桃</td><td><code>peach-2026-002</code></td><td><code>09b2fafb</code></td><td>标识 + 14:46:29 + "E-commerce product photo of fresh ripe honey peaches..."</td></tr><tr><td>云雾茶</td><td><code>tea-2026-003</code></td><td><code>e6b3f477</code></td><td>标识 + 14:46:51 + "E-commerce product photo of Chinese mountain cloud tea leaves..."</td></tr><tr><td>稻花香米</td><td><code>rice-2026-004</code></td><td><code>2f5e9adc</code></td><td>标识 + 14:47:41 + "E-commerce product photo of a cloth sack..."</td></tr><tr><td>土蜂蜜</td><td><code>honey-2026-005</code></td><td><code>b006265e</code></td><td>标识 + 14:48:32 + "E-commerce product photo of a glass jar..."</td></tr><tr><td>阳光玫瑰</td><td><code>grape-2026-006</code></td><td><code>a0b7bc9c</code></td><td>标识 + 14:49:03 + "E-commerce product photo of shiny green Shine Muscat grapes..."</td></tr><tr><td>菜籽油</td><td><code>oil-2026-007</code></td><td><code>ca352649</code></td><td>标识 + 14:49:25 + "E-commerce product photo of a clear bottle..."</td></tr><tr><td>宣传短片</td><td><code>orchard-2026-008</code></td><td><code>56752f61</code></td><td>标识 + 14:52:14 + "A gentle cinematic 5-second shot..."</td></tr></tbody></table>
-<p>校验命令（在任意 Python 环境可执行）：</p>
-<pre class="code-block">python -c "import hashlib; print(hashlib.sha256('farm-2026-001|2026-12-02 14:46:06|Wide banner image for a Chinese rural revitalization'.encode()).hexdigest()[:8])"
-# 输出 b0b65bcb</pre>
-<h2 id="section-2">1. 首页 Banner（banners/hero.webp）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<p>本项目共使用 8 条 AIGC 素材（7 张图片 + 1 个视频），提示词原文如下。</p>
+<h2 id="section-1">1. 首页 Banner</h2>
 <p class="callout">&nbsp;&nbsp;Wide banner image for a Chinese rural revitalization agricultural e-commerce website: golden hour sunlight over terraced orchards and fields, wooden baskets filled with fresh peaches, tea leaves, rice and honey in foreground, warm welcoming atmosphere, soft flat illustration style with subtle texture, green and golden color palette, clean composition with negative space, no text, no logo</p>
-<ul><li><strong>工具</strong>：AI 图像生成（ImageGen）</li><li><strong>生成时间</strong>：2026-12-02 14:46:06</li><li><strong>种子/追溯标识</strong>：<code>farm-2026-001</code> / 原始文件 <code>Wide_banner_image_for_a_Chines_2026-12-02T06-46-06.png</code></li><li><strong>尺寸/格式</strong>：1536×1024 PNG → 1536×1024 WebP（质量 78，267 KB）</li><li><strong>可见标识</strong>：图片内嵌“AI生成”水印 + 页面角标</li><li><strong>人工修改</strong>：压缩为 WebP；裁切为首页轮播比例；在移动端与 PC 端添加可见“AI 生成”角标</li></ul>
-<h2 id="section-3">2. 商品图（products/peach.webp）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<h2 id="section-2">2. 蜜桃（products/peach.webp）</h2>
 <p class="callout">&nbsp;&nbsp;E-commerce product photo of fresh ripe honey peaches with leaves, arranged in a rustic bamboo basket, soft daylight, light cream background, clean minimal composition, Chinese farm produce theme, high detail, no text, no logo</p>
-<ul><li><strong>工具</strong>：AI 图像生成（ImageGen）</li><li><strong>生成时间</strong>：2026-12-02 14:46:29</li><li><strong>种子/追溯标识</strong>：<code>peach-2026-002</code> / <code>E_commerce_product_photo_of_fr_2026-12-02T06-46-29.png</code></li><li><strong>人工修改</strong>：转 WebP（135 KB）；作为蜜桃主图与“新鲜果蔬”分类缩略图复用</li></ul>
-<h2 id="section-4">3. 商品图（products/tea.webp）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<h2 id="section-3">3. 云雾茶（products/tea.webp）</h2>
 <p class="callout">&nbsp;&nbsp;E-commerce product photo of Chinese mountain cloud tea leaves in a ceramic tea bowl and loose green tea leaves, soft morning light, light cream background, clean minimal composition, no text, no logo</p>
-<ul><li><strong>工具</strong>：AI 图像生成（ImageGen）</li><li><strong>生成时间</strong>：2026-12-02 14:46:51</li><li><strong>种子/追溯标识</strong>：<code>tea-2026-003</code> / <code>E_commerce_product_photo_of_Ch_2026-12-02T06-46-51.png</code></li><li><strong>人工修改</strong>：转 WebP（94 KB）；作为“土特产品”分类缩略图复用</li></ul>
-<h2 id="section-5">4. 商品图（products/rice.webp）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<h2 id="section-4">4. 稻花香米（products/rice.webp）</h2>
 <p class="callout">&nbsp;&nbsp;E-commerce product photo of a cloth sack of fresh fragrant Wuchang rice grains with a small white bowl of uncooked rice, warm natural light, light cream background, clean minimal composition, no text, no logo</p>
-<ul><li><strong>工具</strong>：AI 图像生成（ImageGen）</li><li><strong>生成时间</strong>：2026-12-02 14:47:41</li><li><strong>种子/追溯标识</strong>：<code>rice-2026-004</code> / <code>E_commerce_product_photo_of_a__2026-12-02T06-47-41.png</code></li><li><strong>人工修改</strong>：转 WebP（114 KB）；作为“粮油米面”分类缩略图复用</li></ul>
-<h2 id="section-6">5. 商品图（products/honey.webp）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<h2 id="section-5">5. 土蜂蜜（products/honey.webp）</h2>
 <p class="callout">&nbsp;&nbsp;E-commerce product photo of a glass jar of golden raw mountain honey with honeycomb and a wooden dipper, soft sunlight, light cream background, clean minimal composition, no text, no logo</p>
-<ul><li><strong>工具</strong>：AI 图像生成（ImageGen）</li><li><strong>生成时间</strong>：2026-12-02 14:48:32</li><li><strong>种子/追溯标识</strong>：<code>honey-2026-005</code> / <code>E_commerce_product_photo_of_a__2026-12-02T06-48-32.png</code></li><li><strong>人工修改</strong>：转 WebP（71 KB）</li></ul>
-<h2 id="section-7">6. 商品图（products/grape.webp）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<h2 id="section-6">6. 阳光玫瑰（products/grape.webp）</h2>
 <p class="callout">&nbsp;&nbsp;E-commerce product photo of shiny green Shine Muscat grapes with a few leaves, small cluster on light cream background, soft daylight, clean minimal composition, no text, no logo</p>
-<ul><li><strong>工具</strong>：AI 图像生成（ImageGen）</li><li><strong>生成时间</strong>：2026-12-02 14:49:03</li><li><strong>种子/追溯标识</strong>：<code>grape-2026-006</code> / <code>E_commerce_product_photo_of_sh_2026-12-02T06-49-03.png</code></li><li><strong>人工修改</strong>：转 WebP（70 KB）</li></ul>
-<h2 id="section-8">7. 商品图（products/oil.webp）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<h2 id="section-7">7. 菜籽油（products/oil.webp）</h2>
 <p class="callout">&nbsp;&nbsp;E-commerce product photo of a clear bottle of traditional cold-pressed rapeseed cooking oil with yellow rapeseed flowers beside it, light cream background, soft natural light, clean minimal composition, no text, no logo</p>
-<ul><li><strong>工具</strong>：AI 图像生成（ImageGen）</li><li><strong>生成时间</strong>：2026-12-02 14:49:25</li><li><strong>种子/追溯标识</strong>：<code>oil-2026-007</code> / <code>E_commerce_product_photo_of_a__2026-12-02T06-49-25.png</code></li><li><strong>人工修改</strong>：转 WebP（76 KB）</li></ul>
-<h2 id="section-9">8. 宣传短片（videos/orchard-promo.mp4）</h2>
-<ul><li><strong>提示词原文</strong>：</li></ul>
+<h2 id="section-8">8. 宣传短片（videos/orchard-promo.mp4）</h2>
 <p class="callout">&nbsp;&nbsp;A gentle cinematic 5-second shot of a sunny Chinese countryside orchard at golden hour: soft camera push-in over terraced fruit trees, baskets of fresh peaches and tea leaves in the foreground, leaves swaying slightly in the breeze, warm harvest atmosphere, realistic, no text, no logo</p>
-<ul><li><strong>首帧参考图</strong>：<code>assets/generated/Wide_banner_image_for_a_Chines_2026-12-02T06-46-06.png</code></li><li><strong>工具</strong>：AI 视频生成（VideoGen，图生视频）</li><li><strong>生成时间</strong>：2026-12-02 14:52:14</li><li><strong>种子/追溯标识</strong>：<code>orchard-2026-008</code> / 原始文件 <code>A_gentle_cinematic_5_second_sh_2026-12-02T06-52-14.mp4</code></li><li><strong>格式</strong>：MP4（H.264，5 秒，1.9 MB）</li><li><strong>人工修改</strong>：重命名为 <code>orchard-promo.mp4</code>；在移动端首页素材区添加可见“AI 生成视频”标识</li></ul>
-<h2 id="section-10">格式与压缩记录</h2>
-<table class="data-table"><thead><tr><th>类型</th><th>目标格式</th><th>参数</th><th>执行方式</th></tr></thead><tbody><tr><td>图片</td><td>WebP</td><td>quality 78 / 75，method 6</td><td>Pillow 批量转换，见 <code>docs/evidence/asset-conversion.txt</code></td></tr><tr><td>视频</td><td>MP4 (H.264)</td><td>5 秒，原生生成格式</td><td>AI 工具直接输出，无需二次转码</td></tr></tbody></table>
-<h2 id="section-11">人工审核结论</h2>
-<ul><li>所有图片无文字、无第三方 Logo，未出现真实人物肖像与医疗功效描述；</li><li>内容符合“农产品展示”主题，无虚假宣传；</li><li>均已在前端页面添加可见“AI 生成”标识，可追溯记录完整，准予集成。</li></ul>
 </section>
 </body>
 </html>
